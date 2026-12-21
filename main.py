@@ -1,5 +1,7 @@
 import random
 
+MAX_ATTEMPTS = 7
+
 def check_level():
     while True:
         level = input("Enter difficulty level 1.Easy 2.Medium 3.Hard: ")
@@ -14,8 +16,8 @@ def check_level():
 
 def play_game(x):
     count = 0
-    print("You only have 7 Attempts")
-    while count < 7:
+    print(f"You only have {MAX_ATTEMPTS} Attempts")
+    while count < MAX_ATTEMPTS:
         try:
             intake = int(input("Enter Value: "))
         except ValueError:
@@ -30,17 +32,23 @@ def play_game(x):
             print("Too high")
         else:
             print("Too low")
-        print(f"Attempts left: {7 - count}")
+
+        if count < MAX_ATTEMPTS:
+            print(f"Attempts left: {MAX_ATTEMPTS - count}")
 
     print(f"Attempts Finished! The number was {x}")
 
 def play_again():
-    y = input("Do you want to play again?(y/n): ").lower()
-    return y == "y"
+    y = input("Do you want to play again?(y/n): ").strip().lower()
+    return y == "y" or y == "yes"
 
-while True:
-    x = check_level()
-    play_game(x)
-    if not play_again():
-        print("Thanks For Playing, Visit Again!")
-        break
+def main():
+    while True:
+        x = check_level()
+        play_game(x)
+        if not play_again():
+            print("Thanks For Playing, Visit Again!")
+            break
+
+if __name__ == "__main__":
+    main()
